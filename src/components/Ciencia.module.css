@@ -1,0 +1,49 @@
+.section {
+  padding: 80px 5%;
+  background: var(--white);
+}
+
+.intro {
+  max-width: 680px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.quote {
+  background: var(--purple-bg);
+  border-left: 4px solid var(--purple);
+  border-radius: var(--radius-sm);
+  padding: 24px 28px;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.quote p {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--purple-dark);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.quote cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--gray);
+  font-style: normal;
+}
+
+.body {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.body p {
+  font-size: 17px;
+  color: var(--gray);
+  line-height: 1.75;
+}
