@@ -56,10 +56,10 @@ export default function Hero() {
         <Image
           src={hero}
           alt="Niño aprendiendo inglés en Eurokids Online"
-          width={500}
-          height={420}
+          width={700}
+          height={560}
           priority
-          style={{ width: '100%', height: 'auto', borderRadius: 24, objectFit: 'cover' }}
+          className={styles.heroImg}
         />
       </div>
     </section>

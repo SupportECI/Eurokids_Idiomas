@@ -1,11 +1,11 @@
 .hero {
-  padding: 130px 5% 80px;
+  padding: 130px 6% 80px; /* Subí de 5% a 6% para abrazar mejor los extremos */
   background: linear-gradient(135deg, #F3EDFB 0%, #FFFFFF 50%, #E6F0FB 100%);
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 64px; /* Aumentado de 40px a 64px para que respiren las dos columnas */
   position: relative;
   overflow: hidden;
 }
@@ -15,28 +15,34 @@
   position: absolute;
   top: -80px;
   right: -80px;
-  width: 480px;
-  height: 480px;
+  width: 520px;
+  height: 520px;
   background: radial-gradient(circle, rgba(107, 45, 158, 0.08) 0%, transparent 70%);
   border-radius: 50%;
 }
 
 .inner {
   flex: 1;
-  max-width: 600px;
+  max-width: 680px; /* ANTES 600px. Esto le da 80px más de libertad al texto */
   position: relative;
   z-index: 1;
 }
 
 .imageWrap {
-  flex: 0 0 auto;
-  max-width: 500px;
-  width: 45%;
+  flex: 1; /* ANTES: "0 0 auto". Ahora le decimos: "crece lo mismo que el texto" */
+  max-width: 620px; /* Tope máximo para que en pantallas de 32 pulgadas no quede gigante */
+  width: 100%;
+  aspect-ratio: 5 / 4;
   position: relative;
   z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(107, 45, 158, 0.08); /* Sutil sombra premium */
 }
 
 /* ── Badge ── */
@@ -47,11 +53,11 @@
   background: var(--yellow-light);
   border: 1.5px solid var(--yellow);
   border-radius: 50px;
-  padding: 6px 16px;
-  font-size: 14px;
+  padding: 8px 18px;
+  font-size: 15px; /* +1px */
   font-weight: 700;
   color: #8a6200;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .dot {
@@ -64,11 +70,11 @@
 
 /* ── Title ── */
 .title {
-  font-size: clamp(36px, 5vw, 58px);
+  font-size: clamp(38px, 5.5vw, 66px); /* El techo subió de 58px a 66px */
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.08;
   color: var(--dark);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .accentPurple { color: var(--purple); }
@@ -76,26 +82,26 @@
 
 /* ── Subtitle ── */
 .sub {
-  font-size: 20px;
+  font-size: 22px; /* Subió de 20px a 22px */
   color: var(--gray);
-  margin-bottom: 36px;
-  max-width: 580px;
+  margin-bottom: 40px;
+  max-width: 640px;
   line-height: 1.6;
 }
 
 /* ── Actions ── */
 .actions {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
 /* ── Stats ── */
 .stats {
   display: flex;
-  gap: 32px;
+  gap: 36px; /* Separamos un poco más los números */
   flex-wrap: wrap;
 }
 
@@ -106,13 +112,13 @@
 
 .statNum {
   font-family: 'Nunito', sans-serif;
-  font-size: 28px;
+  font-size: 34px; /* Subió de 28px a 34px */
   font-weight: 900;
   color: var(--purple);
 }
 
 .statLabel {
-  font-size: 13px;
+  font-size: 15px; /* Subió de 13px a 15px */
   color: var(--gray);
 }
 
@@ -122,9 +128,13 @@
     flex-direction: column;
     padding-top: 120px;
     text-align: center;
+    gap: 40px;
   }
-  .inner     { max-width: 100%; margin-bottom: 40px; }
-  .imageWrap { max-width: 100%; width: 100%; }
+  .inner     { max-width: 100%; margin-bottom: 20px; }
+  
+  /* CRÍTICO: En tablet/móvil no queremos que la imagen ocupe el 100% o se verá deforme */
+  .imageWrap { max-width: 500px; width: 100%; margin: 0 auto; } 
+  
   .actions, .stats { justify-content: center; }
   .badge { margin-left: auto; margin-right: auto; }
 }
